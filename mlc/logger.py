@@ -44,12 +44,18 @@ def setup_logging(log_path=os.getcwd(), log_file='.mlc-log.txt'):
         # by default logging level is set to INFO is being set
         logger.setLevel(logging.INFO)
 
-        # File hander for logging in file in the specified path
-        file_handler = logging.FileHandler(
-            "{0}/{1}".format(log_path, log_file))
-        file_handler.setFormatter(logging.Formatter(
-            '[%(asctime)s %(filename)s:%(lineno)d %(levelname)s] - %(message)s'))
-        logger.addHandler(file_handler)
+        # File hander for logging in file in the specified path; skipped when the
+        # directory is not writable (e.g. a library import from a read-only
+        # cwd).
+        try:
+            file_handler = logging.FileHandler(
+                "{0}/{1}".format(log_path, log_file))
+        except OSError:
+            file_handler = None
+        if file_handler:
+            file_handler.setFormatter(logging.Formatter(
+                '[%(asctime)s %(filename)s:%(lineno)d %(levelname)s] - %(message)s'))
+            logger.addHandler(file_handler)
 
         # Console handler for logging on console
         consoleHandler = logging.StreamHandler()

@@ -134,3 +134,18 @@ def test_http_requires_bearer_token(srv):
     asyncio.run(auth({"type": "http", "headers": [
                 (b"authorization", b"Bearer secret-token")]}, None, send))
     assert seen["user"] == "alice"
+
+
+def test_mlc_imports_from_read_only_cwd(tmp_path):
+    import os
+    import subprocess
+    ro = tmp_path / "ro"
+    ro.mkdir()
+    ro.chmod(0o555)
+    try:
+        res = subprocess.run([sys.executable, "-c", "import mlc"],
+                             cwd=ro, capture_output=True, text=True)
+    finally:
+        ro.chmod(0o755)
+    assert res.returncode == 0, res.stderr
+    assert not os.path.exists(ro / ".mlc-log.txt")
