@@ -1,0 +1,19 @@
+# systemd user unit for the shared HTTP MCP server (pip install 'mlcflow[mcp]' into ~/.venvs/mlc-mcp first).
+# Install: cp mlc-mcp.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now mlc-mcp
+# Survive logout: loginctl enable-linger $USER
+[Unit]
+Description=mlcflow MCP server
+After=network-online.target
+
+[Service]
+# Loopback behind a TLS reverse proxy by default; override in ~/.mlc-mcp/env (MLC_MCP_SERVE_ARGS=..., MLC_MCP_*).
+Environment="MLC_MCP_SERVE_ARGS=--host 127.0.0.1 --port 8765"
+EnvironmentFile=-%h/.mlc-mcp/env
+ExecStart=%h/.venvs/mlc-mcp/bin/mlc-mcp serve $MLC_MCP_SERVE_ARGS
+Restart=on-failure
+RestartSec=5
+# Leave launched mlcr/mlcre runs alive when the server restarts.
+KillMode=process
+
+[Install]
+WantedBy=default.target

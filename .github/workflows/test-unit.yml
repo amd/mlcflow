@@ -41,7 +41,7 @@ jobs:
       - name: Install mlcflow
         run: |
           python -m pip install --upgrade pip
-          python -m pip install . pytest
+          python -m pip install ".[mcp]" pytest
 
       # pytest also collects the plain pytest-style test functions that
       # `unittest discover` skips.

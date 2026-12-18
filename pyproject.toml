@@ -29,6 +29,12 @@ dependencies = [
     "packaging"
 ]
 
+[project.optional-dependencies]
+mcp = [
+    "mcp>=2.3,<3; python_version>='3.10'",
+    "uvicorn; python_version>='3.10'"
+]
+
 [project.urls]
 Homepage = "https://github.com/mlcommons/mlcflow"
 Documentation = "https://docs.mlcommons.org/mlcflow"
@@ -58,6 +64,7 @@ mlce = "mlc.main:mlce"
 mlct = "mlc.main:mlct"
 mlcp = "mlc.main:mlcp"
 mlcre = "mlc.main:mlcre"
+mlc-mcp = "mlc.mcp_server:main"
 mlcrd = "mlc.main:mlcrd"
 mlcsr = "mlc.main:mlcsr"
 mlcse = "mlc.main:mlcse"
